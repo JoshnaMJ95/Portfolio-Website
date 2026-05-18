@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 const stats = [
-  { value: '3+', label: 'Projects Built' },
+  { value: '5+', label: 'Projects Built' },
   { value: 'ECE', label: 'Engineering Stream' },
   { value: '2027', label: 'Graduation Year' },
   { value: '∞', label: 'Learning Streak' },

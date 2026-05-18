@@ -1,3 +1,4 @@
+import emailjs from '@emailjs/browser'
 import { useEffect, useRef, useState } from 'react'
 
 const GitHubIcon = () => (
@@ -65,13 +66,28 @@ export default function Contact() {
   }
 
   const handleSubmit = (e) => {
-    e.preventDefault()
-    // Simulate form submission
+  e.preventDefault()
+
+  emailjs.send(
+    'joshna_mj95',       // paste your Service ID here
+    'template_69n9a29',      // paste your Template ID here
+    {
+  name: form.name,
+  email: form.email,
+  message: form.message,
+},
+    'hOMvEM2amcdGZCXnH'        // paste your Public Key here
+  )
+  .then(() => {
     setSent(true)
     setForm({ name: '', email: '', message: '' })
     setTimeout(() => setSent(false), 4000)
-  }
-
+  })
+  .catch((error) => {
+    console.error('Email error:', error)
+    alert('Something went wrong. Please try again!')
+  })
+}
   return (
     <section id="contact" ref={sectionRef} className="relative py-32 overflow-hidden">
       {/* BG glow */}
@@ -168,7 +184,7 @@ export default function Contact() {
                       value={form.name}
                       onChange={handleChange}
                       required
-                      placeholder="Jane Doe"
+                      placeholder="Luna Aster"
                       className="w-full px-4 py-3 rounded-xl bg-bg border border-border text-text-primary placeholder-text-muted font-body text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all duration-300"
                     />
                   </div>
@@ -180,7 +196,7 @@ export default function Contact() {
                       value={form.email}
                       onChange={handleChange}
                       required
-                      placeholder="jane@example.com"
+                      placeholder="luna@example.com"
                       className="w-full px-4 py-3 rounded-xl bg-bg border border-border text-text-primary placeholder-text-muted font-body text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all duration-300"
                     />
                   </div>
