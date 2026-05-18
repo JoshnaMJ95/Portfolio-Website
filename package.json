@@ -9,7 +9,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+<<<<<<< HEAD
     "@emailjs/browser": "^4.4.1",
+=======
+>>>>>>> b27761db4f6b7ca96544f11675eab00b10518e9e
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
